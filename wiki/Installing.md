@@ -15,7 +15,7 @@ Install the newer APK over the old one. Your labels stay. Android accepts an upd
 Next to each file is one that ends in `.sha256`. With both in the same folder:
 
 ```sh
-sha256sum -c brotikett-v1.1.0.apk.sha256
+sha256sum -c brotikett-v1.2.0.apk.sha256
 ```
 
 An APK can also be checked for who signed it. `apksigner verify --print-certs` must show this SHA-256 digest:
