@@ -3,6 +3,12 @@
 A free Android app for Brother P-touch (TZe tape) and QL (DK paper) label printers. No account, no ads, no tracking.
 GPL-3.0-only.
 
+| | | | |
+|---|---|---|---|
+| ![Labels](docs/home.png) | ![Editor](docs/editor.png) | ![Print](docs/print.png) | ![Printer](docs/printer.png) |
+
+**How to use it** is in the [wiki](https://github.com/RayvenClaw/brotikett/wiki): connecting a printer, making labels, printing, backups, and what to do if something does not work.
+
 **Tried on one real printer: the PT-P750W over Wi-Fi.** For the other models, what is sent has been checked against Brother's
 command references and, byte for byte for some QL models, against [brother_ql](https://github.com/pklaus/brother_ql). See
 *Printers* below.
@@ -38,17 +44,36 @@ numbers alone and may well not work; how Brother's app frames its data over LE i
 
 If something does not print: *Printer → Share the record* gives what was sent and answered.
 
-## Building
+## Installing
 
-Only Docker is needed.
+Android 10 or newer. Get `brotikett-v….apk` from the [releases](https://github.com/RayvenClaw/brotikett/releases/latest), copy it to the phone and open it.
+
+## Developing
+
+Nothing but docker is needed; the first run builds the toolchain image and downloads the dependencies.
 
 ```sh
-sh scripts/check.sh                                   # tests and lint
-sh scripts/new-signing-key.sh ~/brotikett-key           # once; keep a copy
-KEY=~/brotikett-key sh scripts/build-apk.sh 1.1.0       # signed APK
+sh scripts/check.sh                                       # lint and all tests
+sh scripts/new-signing-key.sh ~/brotikett-key             # once; keep a copy of it
+KEY=~/brotikett-key sh scripts/build-apk.sh 1.1.0         # the signed APK
 ```
 
 `sh scripts/run.sh ./gradlew :app:testDebugUnitTest -Pscreenshots=/src/build/shots` makes a picture of every page.
+
+### Releasing
+
+`git tag v1.2.3 && git push origin v1.2.3` is all. [`apk.yaml`](.github/workflows/apk.yaml) runs the checks, builds and signs `brotikett-v1.2.3.apk`, and attaches it to the release of the tag. The version comes from the tag.
+
+It needs these secrets of the repository (*Settings, Secrets and variables, Actions*):
+
+| Secret | Value |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | `base64 -w0 ~/brotikett-key/brotikett.p12` |
+| `ANDROID_KEYSTORE_PASSWORD` | `cat ~/brotikett-key/password` |
+
+Without them, or with another key than that of the earlier releases, it stops before it builds. *Actions, apk, Run workflow* builds an APK without a release and without the key.
+
+The pages of the wiki are in [`wiki/`](wiki), and [`wiki.yaml`](.github/workflows/wiki.yaml) publishes them when `main` changes.
 
 ## Licence
 

@@ -86,6 +86,9 @@ fun SetupPage() = Under("Settings") {
     Card { NavRow("About", "Version ${BuildConfig.VERSION_NAME}, licences", Icons.Info) { shell.go(Page.About) } }
 }
 
+/** Where the source of the app is: the GPL wants whoever has the app to be able to get it. */
+private const val SOURCE = "https://github.com/RayvenClaw/brotikett"
+
 private class Licence(val name: String, val of: String, val file: String)
 
 private val licences = listOf(
@@ -108,6 +111,12 @@ fun AboutPage() = Under("About") {
         Muted("Free software under the GNU General Public License, version 3 only. You may share and change it under its terms. It comes without any warranty.")
         Muted("This app is not made or endorsed by Brother Industries. Brother and P-touch are their trademarks, and are named here only to say which printers it works with.")
         Muted("The way of talking to the printers follows Brother's published command references and the free drivers ptouch-print and brother_ql.")
+    }
+    val context = LocalContext.current
+    Card {
+        NavRow("Source code", SOURCE.removePrefix("https://"), Icons.Share) {
+            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SOURCE))) }.onFailure { shell.say("No app can open the link") }
+        }
     }
     Card(title = "Licences", spacing = 4.dp) {
         licences.forEachIndexed { i, licence -> NavRow(licence.name, licence.of, Icons.Doc) { shell.go(Page.Licence(i)) } }
