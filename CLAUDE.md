@@ -11,3 +11,5 @@ A new dependency, icon, font or copied file needs its licence checked and listed
 - Verified on hardware: PT-P750W over Wi-Fi only. A new model needs its `Source` set honestly in `print/Model.kt`.
 - No Brother code, fonts or pictures in the repository; their names only to say what the app works with.
 - In `ui/`, `Label` is both the data class and a text component: where the class is imported, write words with `Text`.
+- How the app is used is described in `wiki/`, published by `.github/workflows/wiki.yaml`: keep it true when a page or a model changes.
+- A release is a `v*` tag (`.github/workflows/apk.yaml`).
