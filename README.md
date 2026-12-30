@@ -55,7 +55,7 @@ Nothing but docker is needed; the first run builds the toolchain image and downl
 ```sh
 sh scripts/check.sh                                       # lint and all tests
 sh scripts/new-signing-key.sh ~/brotikett-key             # once; keep a copy of it
-KEY=~/brotikett-key sh scripts/build-apk.sh 1.1.0         # the signed APK
+KEY=~/brotikett-key sh scripts/build-apk.sh 1.2.0         # the signed APK
 ```
 
 `sh scripts/run.sh ./gradlew :app:testDebugUnitTest -Pscreenshots=/src/build/shots` makes a picture of every page.
@@ -74,6 +74,11 @@ It needs these secrets of the repository (*Settings, Secrets and variables, Acti
 Without them, or with another key than that of the earlier releases, it stops before it builds. *Actions, apk, Run workflow* builds an APK without a release and without the key.
 
 The pages of the wiki are in [`wiki/`](wiki), and [`wiki.yaml`](.github/workflows/wiki.yaml) publishes them when `main` changes.
+
+## Responsible AI disclosure
+
+Much of this repository was written with the help of AI coding tools. I properly tested it, to the best of my ability, with a Brother PT-P750W label printer. If
+something looks wrong, please say so in an [issue](https://github.com/RayvenClaw/brotikett/issues).
 
 ## Licence
 

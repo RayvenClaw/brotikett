@@ -12,7 +12,7 @@ sh scripts/check.sh
 | `sh scripts/run.sh ./gradlew :app:testDebugUnitTest -Pscreenshots=/src/build/shots` | Pictures of every page |
 | `sh scripts/run.sh ./gradlew …` | Anything else of Gradle in the toolchain image |
 | `sh scripts/new-signing-key.sh ~/brotikett-key` | Makes a signing key, once. Keep a copy of it |
-| `KEY=~/brotikett-key sh scripts/build-apk.sh 1.1.0` | The signed APK |
+| `KEY=~/brotikett-key sh scripts/build-apk.sh 1.2.0` | The signed APK |
 
 A build signed with your own key cannot be installed over a release, because Android wants the same key. Write a backup, and remove the release first.
 
